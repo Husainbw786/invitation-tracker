@@ -1,0 +1,163 @@
+/* The landing page, in the style of the Wispr Flow website: butter-cream paper,
+   big EB Garamond headlines with an italic second line, lavender buttons with
+   an ink outline, a charcoal band and a forest-green band with very round
+   corners, flat khaki cards.
+   Loaded before styles.css (AuthScreen is imported first), so every rule here
+   is scoped under .flow-landing to win. */
+
+.flow-landing { background: var(--w-cream); color: var(--w-ink); font-family: var(--font-body); }
+.flow-landing .pitch-inner { max-width: var(--landing-column); margin: 0 auto; padding-inline: 24px; box-sizing: border-box; }
+.flow-landing em { font-style: italic; }
+
+/* ---------- Nav: a floating rounded bar ---------- */
+.flow-landing .pitch-top { position: sticky; top: 0; z-index: 20; padding-top: 16px; border: 0; background: transparent; }
+.flow-landing .pitch-masthead {
+  display: flex; align-items: center; gap: 24px; min-height: 0;
+  padding: 8px 8px 8px 16px; border: 1px solid var(--w-ink); border-radius: 16px; background: var(--w-cream);
+}
+.flow-landing .brand-row { display: flex; align-items: center; gap: 10px; color: var(--w-ink); text-decoration: none; }
+.flow-landing .brand-mark { width: 30px; height: 30px; }
+.flow-landing .brand-name { font-size: 20px; font-weight: 700; letter-spacing: -0.01em; }
+.flow-landing .mast-links { display: flex; align-items: center; gap: 24px; margin-left: auto; }
+.flow-landing .mast-links a { color: var(--w-ink); font-weight: 500; text-decoration: none; }
+.flow-landing .mast-links a:hover { text-decoration: underline; text-underline-offset: 0.2em; }
+
+/* ---------- Buttons: flat, ink outline ---------- */
+.flow-landing .pitch-signin, .flow-landing .cap-button, .flow-landing .tour-link {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 48px; padding: 0 22px; border: 2px solid var(--w-ink); border-radius: 8px;
+  color: var(--w-ink); font-size: 16px; font-weight: 600; text-decoration: none; box-shadow: none;
+  transition: background-color var(--dur-micro);
+}
+.flow-landing .pitch-signin { min-height: 44px; padding: 0 18px; }
+.flow-landing .pitch-signin, .flow-landing .cap-button { background: var(--w-lavender); }
+.flow-landing .tour-link { background: #FFFDF9; }
+@media (hover: hover) {
+  .flow-landing .pitch-signin:hover, .flow-landing .cap-button:hover { background: #E6C2FB; border-color: var(--w-ink); }
+  .flow-landing .tour-link:hover { background: var(--w-khaki); border-color: var(--w-ink); }
+}
+.flow-landing .pitch-signin:active, .flow-landing .cap-button:active, .flow-landing .tour-link:active { transform: scale(0.98); }
+
+/* ---------- Hero ---------- */
+.flow-landing .pitch-hero { display: block; padding-block: 72px 96px; text-align: center; }
+.flow-landing .pitch-hero::before { content: none; }
+.flow-landing .pitch-eyebrow { margin: 0 0 20px; font-size: 13px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; }
+.flow-landing .pitch-title {
+  max-width: none; margin: 0; font-family: var(--font-display); font-weight: 400;
+  font-size: clamp(56px, 9vw, 104px); line-height: 0.95; letter-spacing: -0.03em;
+}
+.flow-landing .pitch-lead { max-width: 34ch; margin: 26px auto 0; font-size: clamp(18px, 1.6vw, 20px); font-weight: 500; line-height: 1.35; }
+.flow-landing .pitch-ctas { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 30px; }
+.flow-landing .pitch-note { margin: 14px 0 0; font-size: 14px; color: #4A4A40; }
+
+/* The sample: a flat khaki card with the register, and the host/guest switch. */
+.hero-sample { max-width: 560px; margin: 56px auto 0; text-align: left; }
+.sample-card { padding: 26px; border-radius: 32px; background: var(--w-khaki); }
+.sample-card-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding-bottom: 14px; border-bottom: 1px solid var(--w-ink); }
+.sample-card-head h2 { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: 34px; letter-spacing: -0.01em; }
+.sample-card-head span { font-size: 14px; color: #4A4A40; }
+.sample-register { margin: 0; padding: 0; list-style: none; }
+.sample-register li + li { border-top: 1px solid #C9C9B2; }
+.sample-register a { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 52px; color: var(--w-ink); text-decoration: none; }
+.sample-register a:hover .sample-name { text-decoration: underline; text-underline-offset: 0.2em; }
+.sample-name { font-weight: 600; }
+.sample-pill { display: inline-flex; align-items: center; gap: 4px; padding: 6px 12px; border-radius: 999px; background: #FFFDF9; font-size: 14px; font-weight: 600; white-space: nowrap; }
+.sample-yes { background: var(--w-mint); }
+.sample-maybe { background: #FFA946; }
+.sample-no { background: #FFD0C4; }
+.sample-foot { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; padding-top: 14px; border-top: 1px solid var(--w-ink); font-size: 14px; color: #4A4A40; }
+.sample-foot .link-btn { font-size: 14px; color: var(--w-ink); }
+.sample-caption { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 12px; margin-top: 20px; font-size: 14px; color: #4A4A40; }
+.flow-landing .side-switch { display: flex; padding: 4px; border-radius: 999px; background: var(--w-khaki); }
+.flow-landing .side-switch button { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 14px; border: 0; border-radius: 999px; background: transparent; color: var(--w-ink); font-size: 14px; font-weight: 600; }
+.flow-landing .side-switch button[aria-pressed="true"] { background: #FFFDF9; box-shadow: none; }
+
+/* The guest's view of the sample */
+.guest-card h2 { margin: 12px 0 0; font-family: var(--font-display); font-weight: 400; font-size: clamp(30px, 4vw, 40px); line-height: 1.02; }
+.invite-greeting { margin: 16px 0 0; font-size: 15px; }
+.invite-place { margin: 6px 0 0; font-size: 14px; color: #4A4A40; }
+.sample-answer, .sample-confirmation { margin-top: 18px; padding-top: 14px; border-top: 1px solid #C9C9B2; }
+.sample-answer label { display: flex; align-items: center; gap: 12px; font-size: 14px; font-weight: 600; }
+.sample-answer select { width: auto; min-height: 40px; padding: 0 10px; border: 1px solid var(--w-ink); border-radius: 8px; background: #FFFDF9; color: var(--w-ink); font: inherit; }
+.sample-choices { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.sample-choices button { min-height: 44px; padding: 0 16px; border: 2px solid var(--w-ink); border-radius: 8px; background: #FFFDF9; color: var(--w-ink); font: inherit; font-size: 15px; font-weight: 600; }
+.sample-choices button:first-child { background: var(--w-lavender); }
+.sample-confirmation p { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 0; font-size: 15px; }
+.ink-stamp { padding: 5px 10px; border-radius: 999px; background: var(--w-mint); font-weight: 600; }
+.sample-confirmation .link-btn { margin-top: 12px; }
+
+/* ---------- The working sample ---------- */
+.flow-landing .preview-stage {
+  width: min(calc(100% - 48px), 1152px); margin: 0 auto 96px; padding: 0; scroll-margin-top: 96px;
+  border: 1px solid var(--w-rule); border-radius: 24px; background: var(--w-page); box-shadow: none; overflow: clip;
+}
+.flow-landing .preview-shell { background: transparent; box-shadow: none; border-radius: 0; }
+.flow-landing .preview-head, .flow-landing .preview-nav { padding-inline: clamp(16px, 3vw, 32px); }
+.flow-landing .preview-head { display: flex; align-items: center; gap: 12px; padding-block: 24px 12px; }
+.flow-landing .preview-head h2 { margin: 0; font-family: var(--font-body); font-weight: 500; font-size: 22px; }
+.flow-landing .preview-head span { margin-left: auto; color: var(--w-muted); font-size: 13px; }
+.flow-landing .preview-nav { display: flex; padding-block: 0; border-bottom: 1px solid var(--w-rule); }
+.flow-landing .preview-nav-groove { display: flex; gap: 24px; }
+.flow-landing .preview-nav button {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0;
+  border: 0; border-bottom: 2px solid transparent; border-radius: 0; background: transparent;
+  color: var(--w-muted); font: inherit; font-weight: 500;
+}
+.flow-landing .preview-nav button[aria-pressed="true"] { border-bottom-color: var(--w-ink); color: var(--w-ink); }
+.flow-landing .preview-content { min-width: 0; padding: clamp(16px, 3vw, 32px); }
+.flow-landing .preview-content > h3 { margin: 0 0 16px; font-family: var(--font-body); font-weight: 500; font-size: 22px; }
+.flow-landing .preview-content .family-list { border: 0; padding: 0; background: transparent; }
+
+/* ---------- Bands ---------- */
+.band { padding: 64px 24px 72px; text-align: center; }
+.band-dark { background: var(--w-ink); color: var(--w-cream); border-radius: 80px 80px 0 0; }
+.band-dark .pitch-eyebrow { margin-bottom: 28px; }
+.event-kinds { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 30px; max-width: 1000px; margin: 0 auto; padding: 0; list-style: none; font-family: var(--font-display); font-size: clamp(26px, 3vw, 34px); }
+.band-green { background: var(--w-forest); color: var(--w-cream); border-radius: 0 0 80px 80px; padding-block: 96px 112px; }
+.band-title { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: clamp(44px, 6vw, 84px); line-height: 1; letter-spacing: -0.03em; }
+.band-lead { max-width: 40ch; margin: 22px auto 0; font-size: 19px; line-height: 1.4; }
+.steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin: 56px 0 0; padding: 0; list-style: none; text-align: left; }
+.step { padding: 28px; border-radius: 24px; background: var(--w-cream); color: var(--w-ink); }
+.step-accent { background: var(--w-lavender); }
+.step-number { font-family: var(--font-display); font-size: 40px; line-height: 1; }
+.step h3 { margin: 14px 0 8px; font-family: var(--font-body); font-size: 20px; font-weight: 600; }
+.step p { margin: 0; line-height: 1.45; color: #3A3A32; }
+
+/* ---------- Features ---------- */
+.flow-landing .pitch-section { display: flex; flex-wrap: wrap; gap: 56px; align-items: start; padding-block: 112px 96px; text-align: left; }
+.flow-landing .pitch-section > div { flex: 1 1 400px; min-width: 0; }
+.flow-landing .pitch-section .pitch-lead { margin: 22px 0 0; font-weight: 400; }
+.flow-landing .pitch-h2 { max-width: none; margin: 0; font-family: var(--font-display); font-weight: 400; font-size: clamp(44px, 5.5vw, 76px); line-height: 1; letter-spacing: -0.03em; }
+.flow-landing .features { flex: 1 1 440px; min-width: 0; display: grid; gap: 14px; margin: 0; padding: 0; list-style: none; }
+.flow-landing .feature { display: flex; gap: 16px; padding: 22px; border: 0; border-radius: 16px; background: var(--w-khaki); }
+.feature-icon { display: grid; place-items: center; flex: 0 0 42px; height: 42px; border-radius: 10px; background: #FFFDF9; }
+.flow-landing .feature strong { display: block; margin-bottom: 4px; font-size: 18px; }
+.flow-landing .feature span span { color: #3A3A32; }
+
+/* ---------- Closing card and footer ---------- */
+.closing-card { margin-bottom: 96px; padding: 64px 32px; border-radius: 32px; background: var(--w-lavender); text-align: center; }
+.closing-card .tour-link { margin-top: 28px; }
+.flow-landing .pitch-foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; padding-block: 24px 40px; border-top: 1px solid #C9C9B2; font-size: 14px; color: #4A4A40; }
+.flow-landing .pitch-foot p { display: flex; align-items: center; gap: 8px; margin: 0; }
+.flow-landing .pitch-foot a { color: var(--w-ink); }
+
+.flow-landing :focus-visible { outline: 2px solid var(--w-ink); outline-offset: 3px; }
+
+@media (max-width: 54rem) {
+  .steps { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 44rem) {
+  .flow-landing .pitch-inner { padding-inline: 16px; }
+  .flow-landing .mast-links { display: none; }
+  .flow-landing .pitch-masthead { justify-content: space-between; }
+  .flow-landing .pitch-hero { padding-block: 48px 72px; }
+  .flow-landing .pitch-title { font-size: clamp(48px, 14vw, 64px); }
+  .band-dark { border-radius: 40px 40px 0 0; }
+  .band-green { border-radius: 0 0 40px 40px; padding-block: 72px 80px; }
+  .sample-card { padding: 20px; border-radius: 24px; }
+  .flow-landing .preview-stage { width: calc(100% - 16px); }
+  .closing-card { padding: 48px 20px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .flow-landing .pitch-signin, .flow-landing .cap-button, .flow-landing .tour-link { transition: none; }
+}

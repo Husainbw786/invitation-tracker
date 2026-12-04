@@ -1,13 +1,13 @@
 /* The privacy and delete-account pages: plain pages in the app's paper and
-   Coral ink, readable without the app's scripts. */
-@import url("/coral-theme.css");
+   ink, in the app's Wispr-style palette, readable without the app's scripts. */
+@import url("/theme.css");
 :root {
   color-scheme: light;
-  --bg: var(--coral-paper);
-  --fg: var(--coral-print);
-  --muted: var(--coral-pencil);
-  --accent: var(--coral-ink);
-  --border: var(--coral-seam);
+  --bg: var(--w-page);
+  --fg: var(--w-ink);
+  --muted: var(--w-muted);
+  --accent: var(--w-teal);
+  --border: var(--w-rule);
 }
 * {
   box-sizing: border-box;
@@ -16,7 +16,7 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--fg);
-  font: 16px/1.6 'General Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font: 16px/1.6 Figtree, system-ui, -apple-system, 'Segoe UI', sans-serif;
 }
 main {
   max-width: 680px;
@@ -25,12 +25,12 @@ main {
 }
 h1 {
   margin: 8px 0 4px;
-  font: 600 clamp(34px, 6vw, 48px)/1.04 'General Sans', system-ui, sans-serif;
+  font: 400 clamp(38px, 6vw, 54px)/1 'EB Garamond', Georgia, serif;
   letter-spacing: -0.03em;
 }
 h2 {
   margin: 32px 0 8px;
-  font: 600 22px/1.2 'General Sans', system-ui, sans-serif;
+  font: 600 22px/1.2 Figtree, system-ui, sans-serif;
 }
 p,
 li {
@@ -60,8 +60,9 @@ a {
   margin-top: 4px;
   padding: 12px 20px;
   border-radius: 8px;
-  background: var(--coral-board);
-  color: var(--coral-board-type);
+  background: var(--w-orange);
+  color: var(--w-ink);
+  border: 1.5px solid var(--w-ink);
   font-weight: 500;
   text-decoration: none;
 }

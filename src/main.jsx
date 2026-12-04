@@ -3,8 +3,13 @@ import ReactDOM from 'react-dom/client'
 import App from './App.jsx'
 import './lib/install.js' // must listen for Chrome's install event early
 import './styles.css'
-import '@fontsource/geist-mono/400.css'
-import './coral-app.css'
+import '@fontsource/figtree/400.css'
+import '@fontsource/figtree/500.css'
+import '@fontsource/figtree/600.css'
+import '@fontsource/figtree/700.css'
+import '@fontsource/eb-garamond/400.css'
+import '@fontsource/eb-garamond/400-italic.css'
+import './app-theme.css'
 import { rememberNativeApp } from './lib/nativeContacts.js'
 
 // Before the app reads the address: note an Android build with the contacts

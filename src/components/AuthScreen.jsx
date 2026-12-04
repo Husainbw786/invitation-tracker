@@ -4,13 +4,21 @@ import { resetPassword, signIn, signInWithGoogle, signUp } from '../lib/auth.js'
 import InstallButton from './InstallButton.jsx'
 import Logo from './Logo.jsx'
 import EventPreview from './EventPreview.jsx'
-import '../coral-landing.css'
+import '../landing.css'
 
 const COPY = {
   signin: { title: 'Welcome back', sub: 'Sign in to see your guest lists.', button: 'Sign in' },
   signup: { title: 'Create your account', sub: 'Free. Takes a few seconds.', button: 'Create account' },
   reset: { title: 'Reset password', sub: 'We will email you a link to choose a new one.', button: 'Send reset link' },
 }
+
+const EVENT_KINDS = ['Weddings', 'Engagements', 'Eid', 'Birthdays', 'Aqiqah', 'Baby showers', 'Housewarmings']
+
+const STEPS = [
+  ['Add your families', 'Type them in, or tick many at once from your phone’s contacts.'],
+  ['Send RSVP links', 'Each family gets a private link on WhatsApp. No app or account for them.'],
+  ['Watch the headcount', 'Men, women and children, per city and per function, ready for the caterer.'],
+]
 
 const FEATURES = [
   [EnvelopeSimple, 'Invitation delivery', 'Track each card from the first draft to delivery. Filter by city when it’s time to head out.'],
@@ -100,53 +108,92 @@ export default function AuthScreen({ onSession }) {
   }
 
   return (
-    <div className="landing coral-landing">
+    <div className="landing flow-landing">
       <header className="pitch-top">
-        <div className="pitch-inner pitch-masthead">
-          <div className="brand-row">
-            <Logo className="brand-mark" />
-            <span className="brand-name">Invitations</span>
-          </div>
-          <nav className="mast-links" aria-label="Product">
-            <a href="#event-preview">Product tour</a>
-            <a href="#features-heading">Features</a>
+        <div className="pitch-inner">
+          <nav className="pitch-masthead" aria-label="Main">
+            <a className="brand-row" href="/" aria-label="Invitations home">
+              <Logo className="brand-mark" />
+              <span className="brand-name">Invitations</span>
+            </a>
+            <div className="mast-links">
+              <a href="#how">How it works</a>
+              <a href="#features-heading">Features</a>
+            </div>
+            <button type="button" className="btn pitch-signin" onClick={() => open('signin')}>Sign in</button>
           </nav>
-          <button type="button" className="btn pitch-signin" onClick={() => open('signin')}>Sign in</button>
         </div>
       </header>
 
       <main className="pitch">
         <EventPreview>
           <div className="pitch-intro">
-            <h1 className="pitch-title">You’re invited.<br />Who’s coming?</h1>
+            <p className="pitch-eyebrow">Guest lists for every event</p>
+            <h1 className="pitch-title">You’re invited.<br /><em>Who’s coming?</em></h1>
             <p className="pitch-lead">From the first invitation to the final headcount, keep every guest and reply on one shared list.</p>
             <div className="pitch-ctas">
               <button type="button" className="btn cap-button" onClick={() => open('signup')}>
-                Create an account
+                Create your guest list
               </button>
               <a className="btn tour-link" href="#event-preview">Try the guest list</a>
             </div>
+            <p className="pitch-note">Free. On Android and in any browser.</p>
           </div>
         </EventPreview>
 
-        <section className="pitch-features" aria-labelledby="features-heading">
-          <div className="pitch-inner pitch-section">
-            <h2 id="features-heading" className="pitch-h2">How it works</h2>
-            <dl className="features">
-              {FEATURES.map(([Icon, title, text]) => (
-                <div key={title} className="feature">
-                  <dt><Icon size={24} weight="duotone" aria-hidden="true" />{title}</dt>
-                  <dd>{text}</dd>
-                </div>
+        <section className="band band-dark" aria-labelledby="events-heading">
+          <p id="events-heading" className="pitch-eyebrow">Made for every kind of event</p>
+          <ul className="event-kinds">
+            {EVENT_KINDS.map((kind) => <li key={kind}>{kind}</li>)}
+          </ul>
+        </section>
+
+        <section id="how" className="band band-green" aria-labelledby="how-heading">
+          <div className="pitch-inner">
+            <h2 id="how-heading" className="band-title">Every reply, <em>in one place</em></h2>
+            <p className="band-lead">No more counting heads on paper. Guests answer on WhatsApp, and your list updates by itself.</p>
+            <ol className="steps">
+              {STEPS.map(([title, text], i) => (
+                <li key={title} className={i === 1 ? 'step step-accent' : 'step'}>
+                  <span className="step-number">{i + 1}</span>
+                  <h3>{title}</h3>
+                  <p>{text}</p>
+                </li>
               ))}
-            </dl>
+            </ol>
           </div>
         </section>
 
+        <section className="pitch-inner pitch-section" aria-labelledby="features-heading">
+          <div>
+            <p className="pitch-eyebrow">Built for families</p>
+            <h2 id="features-heading" className="pitch-h2">Plan together,<br /><em>on every phone.</em></h2>
+            <p className="pitch-lead">Add family as editors or viewers. Everyone sees the same list, live.</p>
+          </div>
+          <ul className="features">
+            {FEATURES.map(([Icon, title, text]) => (
+              <li key={title} className="feature">
+                <span className="feature-icon" aria-hidden="true"><Icon size={22} /></span>
+                <span>
+                  <strong>{title}</strong>
+                  <span>{text}</span>
+                </span>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section className="pitch-inner" aria-labelledby="start-heading">
+          <div className="closing-card">
+            <h2 id="start-heading" className="band-title">Start with <em>your next event.</em></h2>
+            <button type="button" className="btn tour-link" onClick={() => open('signup')}>Create your guest list</button>
+          </div>
+        </section>
       </main>
 
       <footer className="pitch-inner pitch-foot">
-        <p><ShieldCheck size={18} aria-hidden="true" /> <span>Your lists are private. Only you and the people you add can see them. <a href="/privacy.html">Privacy policy</a></span></p>
+        <p><ShieldCheck size={18} aria-hidden="true" /> <span>Your lists are private. Only you and the people you add can see them.</span></p>
+        <a href="/privacy.html">Privacy policy</a>
       </footer>
 
       <dialog

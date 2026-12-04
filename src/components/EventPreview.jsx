@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { CalendarBlank, ChartBar, Check, EnvelopeOpen, EnvelopeSimple, FlowerTulip, UsersThree } from '@phosphor-icons/react'
+import { CalendarBlank, ChartBar, Check, EnvelopeOpen, EnvelopeSimple, UsersThree } from '@phosphor-icons/react'
 import { defaultSettings, wordsFor } from '../lib/eventTypes.js'
 import { RSVP_LABELS, rsvpState } from '../lib/rsvp.js'
 import Dashboard from './Dashboard.jsx'
@@ -37,8 +37,8 @@ function SampleInvitation({ response, onReply }) {
   }
 
   return (
-    <article className="coral-paper guest-paper" aria-label="Guest invitation">
-      <div className="paper-meta"><span>Private invitation</span><EnvelopeOpen size={20} /></div>
+    <article className="sample-card guest-card" aria-label="Guest invitation">
+      <div className="sample-card-head"><span>Private invitation</span><EnvelopeOpen size={20} /></div>
       <p className="invite-greeting">Dear {invitedFamily.name},</p>
       <h2>You’re invited to<br />our {event.name.toLowerCase()}.</h2>
       <p className="invite-place">{event.venue} reception</p>
@@ -80,47 +80,43 @@ export default function EventPreview({ children }) {
 
   return (
     <>
-      <div className="pitch-hero-band">
       <section className="pitch-inner pitch-hero" aria-label="Invitations">
         {children}
-        <section className="coral-desk" aria-label="Interactive sample event stationery">
-          <div className={`stationery stationery-${side}`}>
-            <div className="desk-envelope" aria-hidden="true"><span className="envelope-flap" /></div>
-            {side === 'host' ? (
-              <article className="coral-paper host-paper">
-                <div className="paper-meta"><span>Guest register</span><UsersThree size={20} /></div>
+        <section className="hero-sample" aria-label="Interactive sample event">
+          {side === 'host' ? (
+            <article className="sample-card">
+              <div className="sample-card-head">
                 <h2>{event.name}</h2>
-                <p className="paper-place">{event.venue} reception</p>
-                <div className="register-labels"><span>Family</span><span>RSVP</span></div>
-                <ul className="coral-register">
-                  {guests.map(guest => {
-                    const status = rsvpState(replies[guest.id])
-                    return (
-                      <li key={guest.id}>
-                        <a href="#event-preview" onClick={() => showGuests({ search: guest.name })}>
-                          <span>{guest.name}</span>
-                          <span className={status === 'yes' ? 'reply-yes' : ''}>
-                            {status === 'yes' && <Check size={13} />} {RSVP_LABELS[status]}
-                          </span>
-                        </a>
-                      </li>
-                    )
-                  })}
-                </ul>
-                <footer className="paper-foot">{guests.length} families <span>{guestCount} guests invited</span></footer>
-              </article>
-            ) : (
-              <SampleInvitation response={replies[invitedFamily.id].response} onReply={response =>
-                setReplies(prev => ({ ...prev, [invitedFamily.id]: { response } }))} />
-            )}
-            {side === 'host' && (
-              <button type="button" className="address-slip" onClick={() => setSide('guest')} aria-label="Open the Malik Family sample invitation">
-                <span className="slip-address"><small>To</small><strong>{invitedFamily.name}</strong><span>{invitedFamily.city}</span></span>
-                <span className="slip-postage" aria-hidden="true"><FlowerTulip weight="duotone" /></span>
-              </button>
-            )}
-          </div>
-          <div className="desk-caption">
+                <span>{event.venue} reception</span>
+              </div>
+              <ul className="sample-register">
+                {guests.map(guest => {
+                  const reply = replies[guest.id]
+                  const status = rsvpState(reply)
+                  const people = reply?.response?.people
+                  return (
+                    <li key={guest.id}>
+                      <a href="#event-preview" onClick={() => showGuests({ search: guest.name })}>
+                        <span className="sample-name">{guest.name}</span>
+                        <span className={`sample-pill sample-${status}`}>
+                          {status === 'yes' && <Check size={13} weight="bold" />}
+                          {RSVP_LABELS[status]}{status === 'yes' && people ? `, ${people}` : ''}
+                        </span>
+                      </a>
+                    </li>
+                  )
+                })}
+              </ul>
+              <footer className="sample-foot">
+                <span>{guests.length} families, {guestCount} guests invited</span>
+                <button type="button" className="link-btn" onClick={() => setSide('guest')}>See what {invitedFamily.name} gets</button>
+              </footer>
+            </article>
+          ) : (
+            <SampleInvitation response={replies[invitedFamily.id].response} onReply={response =>
+              setReplies(prev => ({ ...prev, [invitedFamily.id]: { response } }))} />
+          )}
+          <div className="sample-caption">
             <span>Sample event</span>
             <div className="side-switch" role="group" aria-label="Sample perspective">
               <button type="button" aria-pressed={side === 'host'} onClick={() => setSide('host')}><UsersThree />Host view</button>
@@ -129,7 +125,6 @@ export default function EventPreview({ children }) {
           </div>
         </section>
       </section>
-      </div>
       <section id="event-preview" aria-label="Interactive sample event" className="preview-stage">
         <div className="preview-shell">
           <header className="preview-head">

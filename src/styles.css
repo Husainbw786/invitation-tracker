@@ -1,4 +1,4 @@
-/* Hallmark · redesign: full · theme: Coral (by request) · shape: app screen · genre: modern-minimal · signature: family invitation register on cotton stock · v2.0.0 */
+/* Base layout and components. The look (colours, type, surfaces) is layered on top in app-theme.css, in a Wispr Flow-inspired style. */
 /* Critique: delivery stages and family names share one working sheet. */
 @import url('./tokens.css');
 @import url('./base.css');
