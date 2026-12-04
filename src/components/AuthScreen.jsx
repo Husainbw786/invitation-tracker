@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react'
-import { CheckCircle, ChatCircleText, EnvelopeSimple, ShieldCheck, UsersThree, Warning, X } from '@phosphor-icons/react'
+import { Baby, Cake, Check, CheckCircle, Diamond, FlowerLotus, Heart, House, MoonStars, ShieldCheck, Warning, X } from '@phosphor-icons/react'
 import { resetPassword, signIn, signInWithGoogle, signUp } from '../lib/auth.js'
 import InstallButton from './InstallButton.jsx'
 import Logo from './Logo.jsx'
@@ -12,19 +12,20 @@ const COPY = {
   reset: { title: 'Reset password', sub: 'We will email you a link to choose a new one.', button: 'Send reset link' },
 }
 
-const EVENT_KINDS = ['Weddings', 'Engagements', 'Eid', 'Birthdays', 'Aqiqah', 'Baby showers', 'Housewarmings']
-
-const STEPS = [
-  ['Add your families', 'Type them in, or tick many at once from your phone’s contacts.'],
-  ['Send RSVP links', 'Each family gets a private link on WhatsApp. No app or account for them.'],
-  ['Watch the headcount', 'Men, women and children, per city and per function, ready for the caterer.'],
+const EVENT_KINDS = [
+  [Heart, 'Weddings'], [Diamond, 'Engagements'], [MoonStars, 'Eid'], [Cake, 'Birthdays'],
+  [Baby, 'Aqiqah'], [FlowerLotus, 'Baby showers'], [House, 'Housewarmings'],
 ]
 
-const FEATURES = [
-  [EnvelopeSimple, 'Invitation delivery', 'Track each card from the first draft to delivery. Filter by city when it’s time to head out.'],
-  [ChatCircleText, 'Guest replies', 'Share private RSVP links on WhatsApp. See who is coming and how many places to set.'],
-  [UsersThree, 'Shared planning', 'Invite family members to edit or view the list. Everyone sees the latest headcount.'],
-]
+// WhatsApp's own mark (Simple Icons, CC0), shown where the app sends RSVPs on WhatsApp.
+function WhatsAppLogo() {
+  return (
+    <svg className="wa-logo" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z" />
+    </svg>
+  )
+}
+
 
 // Google's own four-colour "G", as its sign-in buttons show it.
 function GoogleG() {
@@ -117,8 +118,8 @@ export default function AuthScreen({ onSession }) {
               <span className="brand-name">Invitations</span>
             </a>
             <div className="mast-links">
-              <a href="#how">How it works</a>
-              <a href="#features-heading">Features</a>
+              <a href="#event-preview">Try it</a>
+              <a href="#features">Features</a>
             </div>
             <button type="button" className="btn pitch-signin" onClick={() => open('signin')}>Sign in</button>
           </nav>
@@ -128,59 +129,68 @@ export default function AuthScreen({ onSession }) {
       <main className="pitch">
         <EventPreview>
           <div className="pitch-intro">
-            <p className="pitch-eyebrow">Guest lists for every event</p>
-            <h1 className="pitch-title">You’re invited.<br /><em>Who’s coming?</em></h1>
-            <p className="pitch-lead">From the first invitation to the final headcount, keep every guest and reply on one shared list.</p>
+            <a className="pitch-pill" href="#event-preview">See it working <span aria-hidden="true">→</span></a>
+            <h1 className="pitch-title">
+              You’re invited.<br />Who’s{' '}
+              <span className="title-chip"><span className="title-chip-tick" aria-hidden="true"><Check weight="bold" /></span><em>coming</em></span>?
+            </h1>
+            <p className="pitch-lead">Guest lists, WhatsApp RSVPs and the final headcount for weddings, Eid and every family event.</p>
             <div className="pitch-ctas">
               <button type="button" className="btn cap-button" onClick={() => open('signup')}>
                 Create your guest list
               </button>
               <a className="btn tour-link" href="#event-preview">Try the guest list</a>
             </div>
-            <p className="pitch-note">Free. On Android and in any browser.</p>
+            <p className="pitch-note">Free. No app needed for your guests.</p>
           </div>
         </EventPreview>
 
         <section className="band band-dark" aria-labelledby="events-heading">
           <p id="events-heading" className="pitch-eyebrow">Made for every kind of event</p>
           <ul className="event-kinds">
-            {EVENT_KINDS.map((kind) => <li key={kind}>{kind}</li>)}
-          </ul>
-        </section>
-
-        <section id="how" className="band band-green" aria-labelledby="how-heading">
-          <div className="pitch-inner">
-            <h2 id="how-heading" className="band-title">Every reply, <em>in one place</em></h2>
-            <p className="band-lead">No more counting heads on paper. Guests answer on WhatsApp, and your list updates by itself.</p>
-            <ol className="steps">
-              {STEPS.map(([title, text], i) => (
-                <li key={title} className={i === 1 ? 'step step-accent' : 'step'}>
-                  <span className="step-number">{i + 1}</span>
-                  <h3>{title}</h3>
-                  <p>{text}</p>
-                </li>
-              ))}
-            </ol>
-          </div>
-        </section>
-
-        <section className="pitch-inner pitch-section" aria-labelledby="features-heading">
-          <div>
-            <p className="pitch-eyebrow">Built for families</p>
-            <h2 id="features-heading" className="pitch-h2">Plan together,<br /><em>on every phone.</em></h2>
-            <p className="pitch-lead">Add family as editors or viewers. Everyone sees the same list, live.</p>
-          </div>
-          <ul className="features">
-            {FEATURES.map(([Icon, title, text]) => (
-              <li key={title} className="feature">
-                <span className="feature-icon" aria-hidden="true"><Icon size={22} /></span>
-                <span>
-                  <strong>{title}</strong>
-                  <span>{text}</span>
-                </span>
-              </li>
+            {EVENT_KINDS.map(([Icon, kind]) => (
+              <li key={kind}><Icon aria-hidden="true" />{kind}</li>
             ))}
           </ul>
+        </section>
+
+        <section id="features" className="pitch-inner bento-section" aria-labelledby="features-heading">
+          <div className="bento-head">
+            <h2 id="features-heading" className="pitch-h2">From the first card<br /><em>to the last plate.</em></h2>
+            <p>One shared list for the whole family. Everyone sees the same names, replies and numbers, live.</p>
+          </div>
+          <div className="bento">
+            <article className="bento-card bento-wide">
+              <div className="wa-chat" aria-hidden="true">
+                <span className="wa-label"><WhatsAppLogo /> WhatsApp · Malik Family</span>
+                <span className="wa-bubble">You’re invited to Rahul weds Twinkle. Tap to reply.</span>
+                <span className="wa-reply">Coming, 3 people <Check weight="bold" /></span>
+              </div>
+              <span className="wa-button" aria-hidden="true"><WhatsAppLogo /> Send RSVP on WhatsApp</span>
+              <h3>RSVPs on WhatsApp</h3>
+              <p>Each family gets a private link. They answer in seconds, no app or account, and your list updates by itself.</p>
+            </article>
+            <article className="bento-card bento-lavender">
+              <p className="bento-number">118</p>
+              <p className="bento-label">People coming</p>
+              <h3>The caterer’s number</h3>
+              <p>Men, women and children, per function: mehndi, nikah, reception.</p>
+            </article>
+            <article className="bento-card">
+              <div className="city-chips" aria-hidden="true">
+                <span className="on">Indore 18</span><span>Mumbai 10</span><span>Pune 8</span>
+              </div>
+              <h3>Deliver by city</h3>
+              <p>Pending, card written, delivered. One tap moves a family along.</p>
+            </article>
+            <article className="bento-card bento-wide bento-forest">
+              <div className="avatars" aria-hidden="true"><span>H</span><span>Z</span><span>A</span></div>
+              <div>
+                <h3>Plan it together</h3>
+                <p>Add family as editors or viewers. Pick guests straight from your phone’s contacts, many at once.</p>
+              </div>
+            </article>
+          </div>
         </section>
 
         <section className="pitch-inner" aria-labelledby="start-heading">
