@@ -1,6 +1,6 @@
 import { EVENT_TYPES, eventType } from '../lib/eventTypes.js'
 
-/** The event type's colour key (styles in coral-app.css). */
+/** The event type's colour key (styles in app-theme.css). */
 export function toneOf(event) {
   return EVENT_TYPES[event?.type] ? event.type : 'custom'
 }

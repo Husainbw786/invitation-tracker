@@ -1,0 +1,28 @@
+/* The app's palette, in the style of Wispr Flow (warm off-white app, butter-cream
+   website, deep teal for data, orange for the main action, lavender and forest
+   green for the marketing page). It lives here, outside the bundle, so the
+   privacy and delete-account pages share it. Light only. */
+:root {
+  /* the app */
+  --w-ground: #F2F1ED;      /* behind the panel, bottom bars */
+  --w-page: #FAF9F7;        /* the page itself */
+  --w-card: #F5F4F0;        /* stat cards */
+  --w-white: #FFFFFF;       /* lists, inputs, sheets */
+  --w-pill: #E5E3DE;        /* the selected item in a switch or menu */
+  --w-rule: #E6E4DF;
+  --w-rule-2: #D9D7D0;
+  --w-ink: #1A1A1A;
+  --w-ink-2: #3A3A36;
+  --w-muted: #5F5E5A;
+  --w-teal: #1C5754;        /* data, the settled state */
+  --w-teal-2: #4FA89A;
+  --w-teal-soft: #D7F2EA;
+  --w-orange: #FFA946;      /* the main action */
+  /* the website */
+  --w-cream: #FFFFEB;
+  --w-khaki: #E4E4D0;
+  --w-lavender: #F0D7FF;
+  --w-forest: #034F46;
+  --w-mint: #34D399;
+  --w-error: #B42318;
+}

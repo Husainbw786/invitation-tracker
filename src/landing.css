@@ -1,0 +1,174 @@
+/* The landing page, in the style of the Wispr Flow website with a few ideas
+   from jam.dev: butter-cream paper, big EB Garamond headlines with a lavender
+   word chip, lavender buttons with an ink outline, the real app working in a
+   framed window right under the hero, a charcoal band of event types, and a
+   bento grid of flat cards.
+   Loaded before styles.css (AuthScreen is imported first), so every rule here
+   is scoped under .flow-landing to win. */
+
+.flow-landing { background: var(--w-cream); color: var(--w-ink); font-family: var(--font-body); }
+.flow-landing .pitch-inner { max-width: var(--landing-column); margin: 0 auto; padding-inline: 24px; box-sizing: border-box; }
+.flow-landing em { font-style: italic; }
+
+/* ---------- Nav: a floating rounded bar ---------- */
+.flow-landing .pitch-top { position: sticky; top: 0; z-index: 20; padding-top: 16px; border: 0; background: transparent; }
+.flow-landing .pitch-masthead {
+  display: flex; align-items: center; gap: 24px; min-height: 0;
+  padding: 8px 8px 8px 16px; border: 1px solid var(--w-ink); border-radius: 16px; background: var(--w-cream);
+}
+.flow-landing .brand-row { display: flex; align-items: center; gap: 10px; color: var(--w-ink); text-decoration: none; }
+.flow-landing .brand-mark { width: 32px; height: 32px; }
+.flow-landing .brand-name { font-size: 20px; font-weight: 700; letter-spacing: -0.01em; }
+.flow-landing .mast-links { display: flex; align-items: center; gap: 24px; margin-left: auto; }
+.flow-landing .mast-links a { color: var(--w-ink); font-weight: 500; text-decoration: none; }
+.flow-landing .mast-links a:hover { text-decoration: underline; text-underline-offset: 0.2em; }
+
+/* ---------- Buttons: flat, ink outline ---------- */
+.flow-landing .pitch-signin, .flow-landing .cap-button, .flow-landing .tour-link {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 48px; padding: 0 22px; border: 2px solid var(--w-ink); border-radius: 8px;
+  color: var(--w-ink); font-size: 16px; font-weight: 600; text-decoration: none; box-shadow: none;
+  transition: background-color var(--dur-micro);
+}
+.flow-landing .pitch-signin { min-height: 44px; padding: 0 18px; }
+.flow-landing .pitch-signin, .flow-landing .cap-button { background: var(--w-lavender); }
+.flow-landing .tour-link { background: #FFFDF9; }
+@media (hover: hover) {
+  .flow-landing .pitch-signin:hover, .flow-landing .cap-button:hover { background: #E6C2FB; border-color: var(--w-ink); }
+  .flow-landing .tour-link:hover { background: var(--w-khaki); border-color: var(--w-ink); }
+}
+.flow-landing .pitch-signin:active, .flow-landing .cap-button:active, .flow-landing .tour-link:active { transform: scale(0.98); }
+
+/* ---------- Hero ---------- */
+.flow-landing .pitch-hero { display: block; padding-block: 56px 0; text-align: center; }
+.flow-landing .pitch-hero::before { content: none; }
+.pitch-pill {
+  display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px;
+  border: 1px solid #C9C9B2; border-radius: 999px; background: #FFFDF9;
+  color: var(--w-ink); font-size: 14px; font-weight: 500; text-decoration: none;
+}
+.pitch-pill:hover { border-color: var(--w-ink); }
+.flow-landing .pitch-eyebrow { margin: 0 0 20px; font-size: 13px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; }
+.flow-landing .pitch-title {
+  max-width: none; margin: 24px 0 0; font-family: var(--font-display); font-weight: 400;
+  font-size: clamp(54px, 8.6vw, 100px); line-height: 1.02; letter-spacing: -0.03em;
+}
+/* The word the page is about, in a lavender chip with a tick (an idea from jam.dev). */
+.title-chip {
+  display: inline-flex; align-items: center; gap: 0.14em;
+  padding: 0 0.22em 0.06em 0.14em; border-radius: 0.24em; background: var(--w-lavender);
+  vertical-align: 0.04em; white-space: nowrap;
+}
+.title-chip-tick {
+  display: inline-grid; place-items: center; width: 0.6em; height: 0.6em;
+  border-radius: 0.16em; background: var(--w-ink); color: var(--w-lavender);
+}
+.title-chip-tick svg { width: 0.36em; height: 0.36em; }
+.flow-landing .pitch-lead { max-width: 34ch; margin: 24px auto 0; font-size: clamp(18px, 1.6vw, 20px); font-weight: 500; line-height: 1.35; }
+.flow-landing .pitch-ctas { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 30px; }
+.flow-landing .pitch-note { margin: 14px 0 0; font-size: 14px; color: #4A4A40; }
+
+/* ---------- The real app, framed like a window ---------- */
+.product-frame {
+  width: min(calc(100% - 48px), 1100px); margin: 56px auto 0; padding: 10px; box-sizing: border-box;
+  border: 1px solid var(--w-ink); border-radius: 24px; background: var(--w-khaki); scroll-margin-top: 96px;
+}
+.product-window { display: flex; flex-wrap: wrap; gap: 10px; min-height: 520px; padding: 10px; border-radius: 16px; background: var(--w-ground); }
+.product-side { flex: 1 1 170px; max-width: 200px; display: flex; flex-direction: column; gap: 4px; padding: 6px 2px; }
+.product-brand { display: flex; align-items: center; gap: 8px; padding: 2px 8px 14px; font-weight: 700; }
+.product-brand .brand-mark { width: 24px; height: 24px; }
+.product-side button {
+  display: flex; align-items: center; gap: 10px; min-height: 40px; padding: 0 10px;
+  border: 0; border-radius: 8px; background: transparent; color: var(--w-ink);
+  font: inherit; font-size: 15px; font-weight: 500; text-align: left;
+}
+.product-side button[aria-pressed="true"] { background: var(--w-pill); }
+.product-side button:hover { background: var(--w-pill); }
+.product-main { flex: 999 1 480px; min-width: 0; padding: 22px; border: 1px solid var(--w-rule); border-radius: 12px; background: var(--w-page); text-align: left; }
+.product-head h2 { margin: 0; font-family: var(--font-body); font-weight: 500; font-size: 22px; letter-spacing: -0.01em; }
+.product-head p { margin: 2px 0 16px; font-size: 13px; color: var(--w-muted); }
+.product-main .family-list { border: 0; padding: 0; background: transparent; }
+.product-main .filter-bar { background: transparent; }
+
+/* ---------- Event types band ---------- */
+.band { padding: 64px 24px 72px; text-align: center; }
+.band-dark { margin-top: 96px; background: var(--w-ink); color: var(--w-cream); border-radius: 80px 80px 0 0; }
+.band-dark .pitch-eyebrow { margin-bottom: 28px; }
+.event-kinds {
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 14px 34px; max-width: 1060px; margin: 0 auto; padding: 0;
+  list-style: none; font-family: var(--font-display); font-size: clamp(26px, 3vw, 34px);
+}
+.event-kinds li { display: inline-flex; align-items: center; gap: 10px; }
+.event-kinds svg { width: 0.8em; height: 0.8em; color: var(--w-lavender); }
+.band-title { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: clamp(40px, 5vw, 64px); line-height: 1; letter-spacing: -0.03em; }
+
+/* ---------- Bento ---------- */
+.bento-section { padding-block: 96px 0; text-align: left; }
+.bento-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 24px 40px; }
+.bento-head p { max-width: 420px; margin: 0; font-size: 18px; line-height: 1.45; }
+.flow-landing .pitch-h2 { max-width: none; margin: 0; font-family: var(--font-display); font-weight: 400; font-size: clamp(44px, 5.5vw, 72px); line-height: 1; letter-spacing: -0.03em; }
+.bento { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 48px; }
+.bento-card { padding: 28px; border-radius: 24px; background: var(--w-khaki); min-width: 0; }
+.bento-wide { grid-column: span 2; }
+.bento-lavender { background: var(--w-lavender); }
+.bento-forest { display: flex; flex-wrap: wrap; align-items: center; gap: 28px; background: var(--w-forest); color: var(--w-cream); }
+.bento-forest > div { flex: 1 1 280px; }
+.bento-card h3 { margin: 22px 0 6px; font-family: var(--font-body); font-size: 22px; font-weight: 600; }
+.bento-forest h3 { margin-top: 0; }
+.bento-card p { margin: 0; color: #3A3A32; line-height: 1.45; }
+.bento-forest p { color: #CFE5DF; }
+.bento-number { font-family: var(--font-display); font-size: 72px; line-height: 1; color: var(--w-ink) !important; }
+.bento-label { margin-top: 4px !important; font-size: 12px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--w-ink) !important; }
+
+.wa-chat { display: grid; gap: 8px; max-width: 440px; padding: 16px; border-radius: 16px; background: #FFFDF9; }
+.wa-label { display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #4A4A40; }
+.wa-label .wa-logo { width: 18px; height: 18px; fill: #25D366; }
+.wa-bubble { padding: 12px 14px; border-radius: 12px 12px 12px 4px; background: #E9F7EF; font-size: 15px; }
+.wa-reply { display: inline-flex; align-items: center; gap: 6px; justify-self: end; padding: 8px 12px; border-radius: 999px; background: var(--w-mint); font-size: 14px; font-weight: 600; }
+.wa-button {
+  display: inline-flex; align-items: center; gap: 10px; margin-top: 14px; padding: 11px 16px;
+  border: 2px solid var(--w-ink); border-radius: 8px; background: #25D366; color: #0B2E1A; font-weight: 700;
+}
+.wa-button .wa-logo { width: 20px; height: 20px; fill: #FFFFFF; }
+
+.city-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.city-chips span { padding: 7px 12px; border-radius: 999px; background: #FFFDF9; font-size: 14px; font-weight: 600; }
+.city-chips span.on { background: var(--w-ink); color: var(--w-cream); }
+.avatars { display: flex; }
+.avatars span { display: grid; place-items: center; width: 48px; height: 48px; border: 2px solid var(--w-forest); border-radius: 50%; color: var(--w-ink); font-weight: 700; }
+.avatars span + span { margin-left: -12px; }
+.avatars span:nth-child(1) { background: var(--w-lavender); }
+.avatars span:nth-child(2) { background: var(--w-orange); }
+.avatars span:nth-child(3) { background: var(--w-mint); }
+
+/* ---------- Closing card and footer ---------- */
+.closing-card { margin-block: 96px; padding: 64px 32px; border-radius: 32px; background: var(--w-lavender); text-align: center; }
+.closing-card .tour-link { margin-top: 28px; }
+.flow-landing .pitch-foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; padding-block: 24px 40px; border-top: 1px solid #C9C9B2; font-size: 14px; color: #4A4A40; }
+.flow-landing .pitch-foot p { display: flex; align-items: center; gap: 8px; margin: 0; }
+.flow-landing .pitch-foot a { color: var(--w-ink); }
+
+.flow-landing :focus-visible { outline: 2px solid var(--w-ink); outline-offset: 3px; }
+
+@media (max-width: 54rem) {
+  .bento { grid-template-columns: minmax(0, 1fr); }
+  .bento-wide { grid-column: auto; }
+}
+@media (max-width: 44rem) {
+  .flow-landing .pitch-inner { padding-inline: 16px; }
+  .flow-landing .mast-links { display: none; }
+  .flow-landing .pitch-masthead { justify-content: space-between; }
+  .flow-landing .pitch-hero { padding-top: 40px; }
+  .flow-landing .pitch-title { font-size: clamp(46px, 13vw, 62px); }
+  .product-frame { width: calc(100% - 16px); padding: 6px; border-radius: 18px; }
+  .product-window { padding: 6px; }
+  .product-side { flex-direction: row; flex-wrap: wrap; max-width: none; align-items: center; }
+  .product-brand { display: none; }
+  .product-main { padding: 14px; }
+  .band-dark { margin-top: 64px; border-radius: 40px 40px 0 0; }
+  .bento-card { padding: 22px; }
+  .closing-card { padding: 48px 20px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .flow-landing .pitch-signin, .flow-landing .cap-button, .flow-landing .tour-link { transition: none; }
+}
